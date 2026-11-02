@@ -1,0 +1,13 @@
+dist/
+node_modules/
+.DS_Store
+.env
+research/
+qa/
+*.zip
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.xdv
+cv/*.synctex.gz
+cv/*.pdf

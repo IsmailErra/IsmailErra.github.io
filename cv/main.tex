@@ -1,0 +1,274 @@
+%!TEX program = xelatex
+% CV d'Ismail Erraouidate - une page A4.
+% Compilation : xelatex -interaction=nonstopmode -halt-on-error main.tex
+% Sauvegardes : main.before-redesign.tex et main.before-navy-update.tex.
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Police et texte extractible ----------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{tgheros}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \newcommand{\headingfont}{\sffamily}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Calibri}{\setmainfont{Calibri}\setsansfont{Calibri}}%
+    {\setmainfont{Latin Modern Sans}\setsansfont{Latin Modern Sans}}
+  \IfFontExistsTF{Arial}{\newfontfamily\headingfont{Arial}}%
+    {\newcommand{\headingfont}{\sffamily}}
+\fi
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=0mm,noheadfoot]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+
+% ---------- Identité graphique du modèle ----------
+\definecolor{sidebar}{HTML}{1D3557}
+\definecolor{sectionnavy}{HTML}{1D3557}
+\definecolor{divider}{HTML}{DCE2E8}
+\definecolor{sidebartext}{HTML}{FFFFFF}
+\definecolor{bodytext}{HTML}{252B33}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{photoborder}{HTML}{D9DEDF}
+\newlength{\sidebarwidth}\setlength{\sidebarwidth}{68.5mm}
+\newlength{\mainwidth}\setlength{\mainwidth}{129mm}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{leftmargin=3.4mm,label=\textbullet,itemsep=0.5pt,
+  topsep=1.5pt,parsep=0pt,partopsep=0pt}
+\hypersetup{
+  pdftitle={Ismail ERRAOUIDATE - CV - Cybersécurité - Stage PFE},
+  pdfauthor={Ismail ERRAOUIDATE},
+  pdfsubject={Cybersécurité, réseaux et sécurité des infrastructures},
+  pdfkeywords={pfSense, Suricata, Zabbix, Grafana, SNMP, VMware, PFE},
+  pdfdisplaydoctitle=true
+}
+% Fond décoratif uniquement : tout le contenu reste du vrai texte.
+\AddToShipoutPictureBG*{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[paper] (current page.north west) rectangle (current page.south east);
+    \fill[sidebar] (current page.north west)
+      rectangle ([xshift=\sidebarwidth]current page.south west);
+  \end{tikzpicture}%
+}
+
+% ---------- Commandes de mise en forme ----------
+\newcommand{\sidesection}[1]{%
+  \par\vspace{4.4mm}%
+  {\headingfont\fontsize{11.8}{13.4}\selectfont\bfseries\MakeUppercase{#1}}\par
+  \vspace{2mm}%
+}
+\newcommand{\skill}[2]{%
+  {\bfseries #1}\par #2\par\vspace{2mm}%
+}
+\newcommand{\mainsection}[1]{%
+  \par\vspace{3mm}%
+  \noindent\llap{\smash{\raisebox{1.1mm}{\tikz\fill[sectionnavy] (0,0)
+     circle (0.8mm);}}\hspace{2.3mm}}%
+  {\headingfont\color{sectionnavy}\fontsize{12.4}{14}\selectfont\bfseries
+    \MakeUppercase{#1}}\par\vspace{2mm}%
+}
+\newcommand{\entry}[3]{%
+  {\bfseries #1}\par #2\par
+  {\fontsize{9}{10.5}\selectfont #3}\par\vspace{1.2mm}%
+}
+\newcommand{\project}[2]{%
+  {\bfseries #1}\par #2\par\vspace{1.4mm}%
+}
+\newcommand{\cert}[3]{%
+  {\bfseries #1} -- #2 -- #3\par\vspace{1.7mm}%
+}
+
+
+% ---------- Contenu unique pour affichage et extraction ----------
+% ActualText est une propriété standard du PDF : il ordonne les blocs
+% sans ajouter de texte invisible ni dupliquer les informations extraites.
+% Modifier les deux commandes ci-dessous met à jour le rendu ET le texte.
+\newcommand{\pdfliteralcode}[1]{%
+  \ifPDFTeX\pdfliteral direct{#1}%
+  \else\ifLuaTeX\pdfextension literal direct{#1}%
+  \else\special{pdf:code #1}\fi\fi
+}
+\newcommand{\startsemantic}[1]{%
+  \begingroup
+  \pdfstringdef\CVActualText{#1}%
+  \pdfliteralcode{/Span << /ActualText (\CVActualText) >> BDC}%
+  \endgroup
+}
+\newcommand{\finishsemantic}{\pdfliteralcode{EMC}}
+\pdfstringdefDisableCommands{%
+  \def\par{\textCR}%
+  \def\vspace#1{}%
+  \def\fontsize#1#2{}%
+  \def\selectfont{}%
+  \def\RaggedRight{}%
+  \def\headingfont{}%
+  \def\bfseries{}%
+  \def\color#1{}%
+  \def\textbf#1{#1}%
+  \def\underline#1{#1}%
+  \def\href#1#2{#2}%
+  \def\enspace{\space}%
+  \def\sidesection#1{\textCR#1\textCR}%
+  \def\skill#1#2{#1 : #2\textCR}%
+  \def\mainsection#1{\textCR#1\textCR}%
+  \def\entry#1#2#3{#1\textCR#2\textCR#3\textCR}%
+  \long\def\project#1#2{#1\textCR#2\textCR}%
+  \def\cert#1#2#3{#1 -- #2 -- #3\textCR}%
+  \def\begin#1{}%
+  \def\end#1{\textCR}%
+  \def\item{\textCR\textbullet\space}%
+  \def\drawtimeline{}%
+}
+\newcommand{\drawtimeline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[divider,line width=0.55pt]
+      (-3.1mm,-4.7mm) -- (-3.1mm,-231mm);
+  \end{tikzpicture}%
+}
+
+\newcommand{\CVSideContent}{%
+\vspace{-3.5mm}\sidesection{Contact}
+    \textbf{Téléphone :} \href{tel:+212675146345}{+212 675 14 63 45}\par\vspace{1.5mm}
+    \textbf{Email :}\par
+    \href{mailto:ismailerraouidate@gmail.com}{ismailerraouidate@gmail.com}\par\vspace{1.5mm}
+    \textbf{Adresse :} Marrakech, Maroc\par\vspace{1.5mm}
+    \textbf{LinkedIn :} Ismail Erraouidate\par\vspace{1.5mm}
+    \textbf{GitHub :} IsmailErra\par
+
+    \sidesection{Compétences}
+    \skill{Sécurité réseau et supervision}{pfSense, Suricata IDS/IPS, Zabbix, Grafana, SNMP, analyse d'événements de sécurité.}
+    \skill{Audit et analyse}{Nmap, hping3, Wireshark, Burp Suite, OWASP ZAP, MobSF, Ghidra.}
+    \skill{Réseaux et virtualisation}{TCP/IP, VPN, VLAN, WAN/LAN/DMZ, Cisco Packet Tracer, GNS3, VMware, Ubuntu Linux.}
+    \skill{Développement}{Python, C, Java, C\#, JavaScript, HTML/CSS, Kotlin, React Native.}
+    \skill{Bases de données et outils}{MySQL, PostgreSQL, MongoDB, SQLite, Docker, Git, GitHub.}
+    \par\vspace{3mm}\textbf{Compétences transversales}\par\vspace{1.8mm}
+    Communication, créativité, travail en équipe, résolution de problèmes.\par
+
+    \sidesection{Langues}
+    \textbf{Anglais :} avancé\par\vspace{1.4mm}
+    \textbf{Français :} niveau professionnel\par\vspace{1.4mm}
+    \textbf{Arabe :} langue maternelle\par
+
+    \sidesection{Centres d'intérêt}
+    Musique, vidéographie, montage vidéo, écriture.\par
+}
+
+\newcommand{\CVMainContent}{%
+\color{bodytext}\fontsize{9.6}{11.6}\selectfont\RaggedRight
+  {\headingfont\color{sectionnavy}\fontsize{18.5}{22}\selectfont
+    \textbf{Ismail ERRAOUIDATE}}\par\vspace{1.5mm}
+  {\fontsize{10.8}{12.8}\selectfont Élève ingénieur en cybersécurité}\par
+  \vspace{3.3mm}
+  Élève ingénieur en dernière année du cycle cybersécurité à l'EMSI Marrakech,
+  j'associe ma spécialisation en sécurité des systèmes et réseaux à des connaissances
+  en programmation et une expérience en développement logiciel. Je recherche un
+  \textbf{stage de fin d'études (PFE)} en cybersécurité, réseaux et sécurité des infrastructures.\par
+  \vspace{6mm}
+  \drawtimeline
+
+  \mainsection{Formation académique}
+  \entry{Cycle ingénieur en cybersécurité -- Dernière année}
+    {EMSI -- École Marocaine des Sciences de l'Ingénieur, Marrakech}
+    {2025 -- Présent}
+  Cybersécurité, réseaux, sécurité des systèmes d'information et développement logiciel.\par\vspace{2mm}
+  \entry{Diplôme Bac+3 en génie informatique}
+    {ESMA -- École Supérieure des Métiers de l'Informatique, Marrakech}
+    {2022 -- 2025}
+  Développement, bases de données, réseaux et systèmes.\par
+
+  \mainsection{Expériences professionnelles}
+  \entry{Stage PFA -- Cybersécurité et infrastructures réseaux}
+    {Université Cadi Ayyad (UCA), Marrakech}
+    {Été 2026 -- 2 mois}
+  % Mois exacts à compléter après confirmation par le candidat.
+  \begin{itemize}
+    \item Concevoir et déployer une infrastructure virtualisée sous \textbf{VMware Workstation}, avec \textbf{pfSense}, segmentation \textbf{WAN/LAN/DMZ} et filtrage des flux entre zones.
+    \item Mettre en place la supervision système et réseau avec \textbf{Zabbix}, agents et \textbf{SNMP}, et intégrer les métriques dans des tableaux de bord \textbf{Grafana}.
+    \item Intégrer \textbf{Suricata IDS/IPS} et mener des tests contrôlés avec \textbf{Nmap et hping3 sous Kali Linux}, en analysant les alertes et les blocages observés.
+  \end{itemize}
+  \vspace{1.8mm}
+  \textbf{HA Groupe Informatique, Marrakech}\par\vspace{1mm}
+  \textbf{2025 -- Stage en développement logiciel :} contribuer au développement d'une application ERP de gestion interne.\par\vspace{1.3mm}
+  \textbf{2024 -- Stage :} participer aux activités techniques et découvrir le fonctionnement des projets informatiques.\par\vspace{1.3mm}
+  \textbf{2023 -- Stage d'observation :} observer les tâches techniques et organisationnelles.\par
+
+  \mainsection{Projets académiques et personnels}
+  \project{Déploiement et supervision d'une infrastructure réseau sécurisée (PFA UCA)}{%
+    Infrastructure virtualisée, segmentée en zones WAN/LAN/DMZ et supervisée, permettant le suivi des métriques et l'observation des alertes lors de tests contrôlés.\par
+    \textbf{Technologies :} VMware Workstation, pfSense, Zabbix, Grafana, Suricata, SNMP, Kali Linux.}
+  \project{ChainSOC -- SOC décentralisé}{%
+    Collecte, analyse et conservation sécurisée des journaux sur trois machines virtuelles (Target, Watcher, Vault), avec blockchain, IPFS et rapports d'investigation.}
+  \project{TriDetect -- Supervision de sécurité distribuée}{%
+    Détection d'injections SQL, XSS, brute force et scans automatisés dans une architecture Web, Application et Base de données, avec tableau de bord en temps réel.}
+  \project{Fakhama -- Application mobile Android}{%
+    Interfaces utilisateur, navigation entre les écrans et gestion des données locales.}
+
+  \mainsection{Certifications}
+  \cert{Sécurité des applications mobiles}{MLIA Edu}{Juin 2026}
+  \cert{Introduction to Cloud Computing}{IBM}{Novembre 2025}
+  \cert{Fundamentals of Blockchain Architecture}{LearnQuest}{Avril 2026}
+
+  \mainsection{Activités extrascolaires}
+  \textbf{Serious game de gestion de crise cyber}\par
+  EMSI -- Septembre 2026.\par
+}
+
+\newsavebox{\CVSideBox}
+\newsavebox{\CVMainBox}
+\begin{document}
+\color{bodytext}
+% ============================================================
+% COLONNE GAUCHE : coordonnées, compétences et langues.
+% Deux blocs de texte distincts ; aucun tableau de mise en page.
+% ============================================================
+\sbox{\CVSideBox}{%
+\begin{minipage}[t]{\sidebarwidth}
+  \vspace{8.5mm}
+  \hspace*{12mm}%
+  \begin{tikzpicture}
+    \clip (0,0) circle (20.5mm);
+    \node[inner sep=0pt] at (0,0)
+      {\includegraphics[width=41mm,height=41mm]{ana.jpeg}};
+    \draw[photoborder,line width=1.1mm] (0,0) circle (20mm);
+  \end{tikzpicture}%
+  \par
+  \vspace{0.4mm}
+  \hspace*{3.3mm}%
+  \begin{minipage}[t]{61.9mm}
+    \color{sidebartext}\fontsize{9.4}{11.7}\selectfont\RaggedRight
+    \startsemantic{\CVSideContent}%
+    \CVSideContent
+    \finishsemantic%
+  \end{minipage}
+\end{minipage}%
+}%
+% ============================================================
+% COLONNE PRINCIPALE : profil, formation, expériences, projets.
+% ============================================================
+\sbox{\CVMainBox}{%
+\begin{minipage}[t]{\mainwidth}
+  \vspace{13.5mm}
+  \startsemantic{\CVMainContent}%
+  \CVMainContent
+  \finishsemantic%
+\end{minipage}%
+}
+% Peindre la colonne principale en premier donne aussi l'ordre logique
+% nom/profil -> parcours -> coordonnées/compétences en extraction brute.
+\noindent\rlap{\hspace*{74.8mm}\usebox{\CVMainBox}}\usebox{\CVSideBox}
+\end{document}
