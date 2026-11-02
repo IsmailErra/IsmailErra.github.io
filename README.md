@@ -78,4 +78,4 @@ The example URL is configuration documentation, not published website content. U
 - Navigation, filters, theme controls, language links and dialogs are keyboard accessible. Image dialogs support Escape and restore focus. Reduced-motion preferences disable smooth scrolling and transitions.
 - Fonts are self-hosted with their OFL licences. A restrictive CSP permits the local assets and hashes the small theme/language bootstrap. No analytics or external font request is required.
 
-See `QA.md` for the final checks and remaining scope limits. No site has been published and no GitHub repository has been modified as part of this local delivery.
+See `QA.md` for checks and scope limits. This project is now connected to `IsmailErra/IsmailErra.github.io`, with GitHub Pages configured to publish through GitHub Actions. The public address is https://ismailerra.github.io/; future pushes to `main` rebuild, test and deploy the site automatically.
